@@ -143,7 +143,7 @@ button,input{font:inherit}
 <section class="view" data-v="accueil" hidden>
   <div class="hero"><div class="wrap">
     <div><h1>L'immobilier, cette semaine</h1><p id="lead"></p><a class="btn" href="#semaine">Lire les nouveautés</a></div>
-    <div><figure class="pfig" id="pfig"><img id="pimg" alt=""><div id="spots"></div><span class="pchip" id="schip"></span><small class="pcred" id="scredit"></small></figure>
+    <div><figure class="pfig" id="pfig"><img id="pimg" alt=""><div id="spots"></div><small class="pcred" id="scredit"></small></figure>
       <p class="fighint">Touchez une fenêtre pour ouvrir un thème. Fenêtre dorée : nouveauté cette semaine.</p><ul class="legend" id="legend"></ul></div>
   </div></div>
   <div class="ticker" aria-label="Titres de la semaine"><div class="track" id="track"></div></div>
@@ -346,7 +346,6 @@ const SEASONS={
 function season(d){const m=d.getMonth()+1;return m===12||m<=2?'hiver':m<=5?'printemps':m<=8?'ete':'automne';}
 function showSeason(){const S=SEASONS[season(new Date())],img=$('#pimg');
   img.alt=`${S.nom} : ${S.titre}`;img.onerror=()=>{$('#pfig').hidden=true};img.src=S.file;
-  $('#schip').textContent=`${S.nom} · ${S.titre}`;
   $('#scredit').innerHTML=`Photo : <a href="${url(S.lien)}" target="_blank" rel="noopener">${esc(S.credit)}</a>`;
   $('#spots').innerHTML=D.themes.map((t,i)=>{const [x,y]=S.spots[i]||[50,50];return `<a class="spot${lit.has(t.num)?' on':''}" href="#theme-${t.num}" style="left:${x}%;top:${y}%;animation-delay:${(.5+i*.12).toFixed(2)}s${lit.has(t.num)?`,${(1.8+i*.12).toFixed(2)}s`:''}" data-l="${esc(t.court)}" aria-label="Thème ${t.num} : ${esc(t.court)}">${t.num}</a>`}).join('');
   $('#legend').innerHTML=D.themes.map(t=>`<li><a class="${lit.has(t.num)?'on':''}" href="#theme-${t.num}"><b>${t.num}</b>${esc(t.court)}</a></li>`).join('');}
@@ -384,7 +383,7 @@ function showTheme(n,dir){const t=D.themes.find(x=>x.num===n)||D.themes[0];cur=t
   el.innerHTML=`<header><span class="n">${t.num}</span><h3>${esc(t.titre)}</h3></header>
   <div><p class="res">${esc(t.resume)}</p><ul class="pts">${t.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><p class="etu"><strong>Pour les étudiants :</strong> ${esc(t.etudiants)}</p></div>
   <div><h4>Repères</h4><table class="kv"><tbody>${t.chiffres.map(c=>`<tr><td>${esc(c.label)}</td><td>${esc(c.valeur)}</td></tr>`).join('')}</tbody></table>
-  <h4>Matières</h4><p class="mat">BTS PI : ${esc(t.matieres.bts)}<br>Bachelor : ${esc(t.matieres.bachelor)}</p><h4>Sources</h4><ul class="src">${t.sources.map(x=>`<li>${link(x)}</li>`).join('')}</ul></div>`;
+  <h4>Matières</h4><p class="mat">BTS PI (référentiel 2025) : ${esc(t.matieres.bts)}<br>Bachelor : ${esc(t.matieres.bachelor)}</p><h4>Sources</h4><ul class="src">${t.sources.map(x=>`<li>${link(x)}</li>`).join('')}</ul></div>`;
   el.className='th'+(dir?(dir>0?' slide-l':' slide-r'):'');
   const k=D.themes.length;$('#prev').href=`#theme-${(cur+k-2)%k+1}`;$('#next').href=`#theme-${cur%k+1}`;$('#prev').dataset.d=-1;$('#next').dataset.d=1;
   listThemes();}
