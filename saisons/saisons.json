@@ -779,50 +779,50 @@
   {
    "du": "2026-12-07",
    "au": "2026-12-13",
-   "file": "saisons/ville-lyon.jpg",
-   "titre": "Immeubles d'habitation à Lyon",
-   "credit": "Sebastian S / Unsplash",
-   "lien": "https://unsplash.com/photos/a-large-building-with-trees-in-front-of-it-czKv4c9Fa9M",
+   "file": "saisons/fete-lumieres-lyon.jpg",
+   "titre": "Immeuble lyonnais illuminé pour la Fête des Lumières",
+   "credit": "Andréas Brun / Unsplash",
+   "lien": "https://unsplash.com/photos/i8s9SfwAGHE",
    "spots": [
     [
-     37.6,
-     60.3
+     44.2,
+     35
     ],
     [
-     47.7,
-     57.1
+     53.1,
+     35
     ],
     [
-     62.1,
-     53.3
+     23.9,
+     50
     ],
     [
-     74.1,
-     49.5
+     72.8,
+     49.2
     ],
     [
-     89.6,
-     52.7
+     42.2,
+     63.3
     ],
     [
-     37.1,
-     74.2
+     53.1,
+     62.5
     ],
     [
-     54.6,
-     70.2
+     11.7,
+     64.2
     ],
     [
-     69.9,
-     66.9
+     73.9,
+     77.5
     ],
     [
-     28.2,
-     80
+     53.3,
+     91.7
     ],
     [
-     13.6,
-     82.5
+     91.7,
+     33.3
     ]
    ]
   },
