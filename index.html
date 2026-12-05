@@ -383,7 +383,7 @@ function showTheme(n,dir){const t=D.themes.find(x=>x.num===n)||D.themes[0];cur=t
   el.innerHTML=`<header><span class="n">${t.num}</span><h3>${esc(t.titre)}</h3></header>
   <div><p class="res">${esc(t.resume)}</p><ul class="pts">${t.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><p class="etu"><strong>Pour les étudiants :</strong> ${esc(t.etudiants)}</p></div>
   <div><h4>Repères</h4><table class="kv"><tbody>${t.chiffres.map(c=>`<tr><td>${esc(c.label)}</td><td>${esc(c.valeur)}</td></tr>`).join('')}</tbody></table>
-  <h4>Matières</h4><p class="mat">BTS PI (référentiel 2025) : ${esc(t.matieres.bts)}<br>Bachelor : ${esc(t.matieres.bachelor)}</p><h4>Sources</h4><ul class="src">${t.sources.map(x=>`<li>${link(x)}</li>`).join('')}</ul></div>`;
+  <h4>Matières</h4><p class="mat">BTS PI (référentiel 2025) : ${esc(t.matieres.bts)}<br>Bachelor ESG Immobilier : ${esc(t.matieres.bachelor)}</p><h4>Sources</h4><ul class="src">${t.sources.map(x=>`<li>${link(x)}</li>`).join('')}</ul></div>`;
   el.className='th'+(dir?(dir>0?' slide-l':' slide-r'):'');
   const k=D.themes.length;$('#prev').href=`#theme-${(cur+k-2)%k+1}`;$('#next').href=`#theme-${cur%k+1}`;$('#prev').dataset.d=-1;$('#next').dataset.d=1;
   listThemes();}
