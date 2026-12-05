@@ -218,7 +218,7 @@ button,input{font:inherit}
 </style>
 <section class="view trip" data-v="monde" hidden>
   <div class="wrap band"><h2>Le tour du monde de l'immobilier</h2>
-    <div class="tripg"><div class="route"><svg id="route" role="img" aria-label="Trajet de Paris vers la capitale de la semaine"></svg></div><article class="card" id="cap"></article></div>
+    <div class="tripg"><div class="route"><svg id="route" role="img" aria-label="Trajet depuis Lyon, campus Confluence, vers la capitale de la semaine"></svg></div><article class="card" id="cap"></article></div>
   </div>
 </section>
 
@@ -326,11 +326,14 @@ const roSky=new ResizeObserver(drawSky);roSky.observe(sky);
 
 const rsv=$('#route');
 const drawRoute=()=>{if(!D||!D.capitale)return;const W=rsv.clientWidth,H=rsv.clientHeight;if(!W)return;const c=D.capitale;
-  const px=W*.66,py=H*.3,cx=W*Math.min(.9,Math.max(.1,c.x)),cy=H*Math.min(.85,Math.max(.15,c.y)),mx=(px+cx)/2,my=Math.min(py,cy)-H*.22;
-  const d=`M${px} ${py} Q${mx} ${my} ${cx} ${cy}`;let s='';
+  const px=W*.66,py=H*.3,lx=W*.72,ly=H*.45,cx=W*Math.min(.9,Math.max(.1,c.x)),cy=H*Math.min(.85,Math.max(.15,c.y)),mx=(lx+cx)/2,my=Math.min(ly,cy)-H*.22;
+  const d=`M${lx} ${ly} Q${mx} ${my} ${cx} ${cy}`;let s='';
   for(let i=0;i<40;i++)s+=`<circle cx="${(i*97)%W}" cy="${(i*53)%H}" r="1.5" fill="#2a7aa6"/>`;
-  s+=`<path id="arc" d="${d}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 8" opacity=".85"/><circle cx="${px}" cy="${py}" r="7" fill="#fff"/><circle cx="${cx}" cy="${cy}" r="10" fill="var(--lit)" stroke="#fff" stroke-width="3"/>`;
-  s+=`<text x="${px+12}" y="${py-10}" fill="#fff" font-size="15" font-weight="600" paint-order="stroke" stroke="#0b4c70" stroke-width="4">Paris</text>`;
+  s+=`<path id="arc" d="${d}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 8" opacity=".85"/>`;
+  s+=`<circle cx="${px}" cy="${py}" r="5" fill="#9cc6de"/><text x="${px+10}" y="${py-8}" fill="#cfe3ef" font-size="13" paint-order="stroke" stroke="#0b4c70" stroke-width="4">Paris</text>`;
+  s+=`<circle cx="${lx}" cy="${ly}" r="9" fill="var(--red)" stroke="#fff" stroke-width="3"/>`;
+  s+=`<text x="${lx}" y="${ly+28}" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" paint-order="stroke" stroke="#0b4c70" stroke-width="4">Lyon</text><text x="${lx}" y="${ly+45}" text-anchor="middle" fill="#cfe3ef" font-size="12" paint-order="stroke" stroke="#0b4c70" stroke-width="4">${W<420?'Campus Confluence':'Nuances, campus Confluence'}</text>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="10" fill="var(--lit)" stroke="#fff" stroke-width="3"/>`;
   s+=`<text x="${cx<W/2?cx+16:cx-16}" y="${cy+30}" text-anchor="${cx<W/2?'start':'end'}" fill="#fff" font-family="Archivo,sans-serif" font-size="${W<420?20:26}" font-weight="800" paint-order="stroke" stroke="#0b4c70" stroke-width="5">${esc(c.ville)}</text>`;
   const pl=`<path d="M-14 -3 L6 -3 L14 0 L6 3 L-14 3 Z M-4 -3 L-10 -14 L-4 -14 L4 -3 Z M-4 3 L-10 14 L-4 14 L4 3 Z M-14 -3 L-18 -9 L-14 -9 L-10 -3 Z" fill="#fff"/>`;
   s+=calm?`<g transform="translate(${mx} ${my+H*.11})">${pl}</g>`:`<g>${pl}<animateMotion dur="7s" repeatCount="indefinite" rotate="auto"><mpath href="#arc"/></animateMotion></g>`;
@@ -361,7 +364,7 @@ function render(){
   $('#news').innerHTML=D.alaune.map((a,i)=>`<li style="animation-delay:${i*.08}s"><time>${esc(fmt(a.date))}</time><div><h3>${esc(a.titre)}</h3><p>${esc(a.texte)}</p><span class="meta"><a class="tag" href="#theme-${a.theme}">${esc(name(a.theme))}</a>Source : ${link(a.source)}</span></div></li>`).join('');
   $('#arch').innerHTML=(D.archives||[]).length?`<h2 style="margin-top:28px">Éditions précédentes</h2>`+D.archives.map(e=>`<details><summary>${esc(e.editionLabel)}</summary><ul>${e.alaune.map(a=>`<li><a href="${url(a.source.url)}" target="_blank" rel="noopener">${esc(a.titre)}</a></li>`).join('')}</ul></details>`).join(''):'';
   if(c)$('#cap').innerHTML=`<span class="stamp">${esc(c.ville)}<br>${esc(c.pays)}</span><h3>${esc(c.titre)}</h3><p>${esc(c.intro)}</p><table class="kv"><tbody>${c.chiffres.map(x=>`<tr><td>${esc(x.label)}</td><td>${esc(x.valeur)}</td></tr>`).join('')}</tbody></table>
-    <ul>${c.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><p class="cmp"><strong>Et en France ?</strong> ${esc(c.comparaison)}</p><p class="meta" style="color:#5a5f68">Sources</p><ul class="src">${c.sources.map(x=>`<li>${link(x)}</li>`).join('')}</ul>
+    <ul>${c.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><p class="cmp"><strong>Et chez nous ?</strong> ${esc(c.comparaison)}</p><p class="meta" style="color:#5a5f68">Sources</p><ul class="src">${c.sources.map(x=>`<li>${link(x)}</li>`).join('')}</ul>
     ${(c.precedentes||[]).length?`<p class="meta" style="color:#5a5f68">Déjà visitées : ${c.precedentes.map(esc).join(', ')}</p>`:''}`;
   if(o)$('#odd').innerHTML=`<span class="bang" aria-hidden="true">?!</span><h3>${esc(o.titre)}</h3><p style="font-weight:600;margin:0 0 10px">${esc(o.lieu)}</p><p style="font-size:18px">${esc(o.texte)}</p>
     <div class="reveal"><button type="button" id="rv">Le saviez-vous ? Afficher la notion de cours</button><div class="box" id="rvb" hidden>${esc(o.saviez)}</div></div>
