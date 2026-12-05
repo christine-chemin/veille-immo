@@ -117,7 +117,7 @@ button,input{font:inherit}
 .spot:hover::after,.spot:focus-visible::after{opacity:1}
 @keyframes pop{from{opacity:0;transform:translate(-50%,-50%) scale(.2)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,207,74,.75)}60%{box-shadow:0 0 0 14px rgba(255,207,74,0)}}
-#amb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#amb,#lum{position:absolute;left:0;top:0;width:100%;height:var(--imh,100%);pointer-events:none}
 .sun{position:absolute;top:-34px;right:-34px;width:150px;height:150px;pointer-events:none}
 .sun i{position:absolute;inset:38px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff6c2,#ffd23f 55%,#ffb000);box-shadow:0 0 40px 18px rgba(255,200,60,.55)}
 .sun::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(rgba(255,214,90,.75) 0 8deg,transparent 8deg 22deg);-webkit-mask:radial-gradient(circle,transparent 36%,#000 38%,#000 60%,transparent 70%);mask:radial-gradient(circle,transparent 36%,#000 38%,#000 60%,transparent 70%);animation:spin 24s linear infinite}
@@ -175,7 +175,7 @@ button,input{font:inherit}
 <section class="view" data-v="accueil" hidden>
   <div class="hero"><div class="wrap">
     <div><p class="fete" id="fete" hidden><span id="feteTxt"></span><button type="button" id="feteBtn">Rejouer l'animation</button></p><h1>L'immobilier, cette semaine</h1><p id="lead"></p><a class="btn" href="#semaine">Lire les nouveautés</a></div>
-    <div class="figcol"><figure class="pfig" id="pfig"><img id="pimg" alt=""><canvas id="amb" aria-hidden="true"></canvas><div class="sun" id="sun" hidden aria-hidden="true"><i></i></div><div id="spots"></div><small class="pcred" id="scredit"></small></figure>
+    <div class="figcol"><figure class="pfig" id="pfig"><img id="pimg" alt=""><canvas id="amb" aria-hidden="true"></canvas><canvas id="lum" aria-hidden="true"></canvas><div class="sun" id="sun" hidden aria-hidden="true"><i></i></div><div id="spots"></div><small class="pcred" id="scredit"></small></figure>
       <p class="fighint">Touchez une fenêtre pour ouvrir un thème. Fenêtre dorée : nouveauté cette semaine.</p></div>
     <ul class="legend" id="legend"></ul>
   </div></div>
@@ -386,7 +386,7 @@ async function showSeason(){await bankP;const now=new Date(),list=(BANK&&BANK[se
   $('#scredit').innerHTML=`Photo : <a href="${url(S.lien)}" target="_blank" rel="noopener">${esc(S.credit)}</a>`;
   $('#spots').innerHTML=D.themes.map((t,i)=>{const [x,y]=S.spots[i]||[50,50];return `<a class="spot${lit.has(t.num)?' on':''}" href="#theme-${t.num}" style="left:${x}%;top:${y}%;animation-delay:${(.5+i*.12).toFixed(2)}s${lit.has(t.num)?`,${(1.8+i*.12).toFixed(2)}s`:''}" data-l="${esc(t.court)}" aria-label="Thème ${t.num} : ${esc(t.court)}">${t.num}</a>`}).join('');
   $('#legend').innerHTML=D.themes.map(t=>`<li><a class="${lit.has(t.num)?'on':''}" href="#theme-${t.num}"><b>${t.num}</b>${esc(t.court)}</a></li>`).join('');
-  ambiance(now);fete(now);}
+  ambiance(now);lumignons(S);fete(now);}
 
 /* Ambiances : neige en février, feuilles en novembre, soleil en juillet et août */
 let ambRun=false;
@@ -401,6 +401,24 @@ function ambiance(d){const m=d.getMonth()+1;$('#sun').hidden=!(m===7||m===8);if(
     for(const f of fl){f.y+=f.v;f.w+=leaves?.025:.02;f.x+=Math.sin(f.w)*(leaves?1.1:.4);f.a+=leaves?Math.cos(f.w)*.03:0;if(f.y>c.height+15){f.y=-15;f.x=Math.random()*c.width}
       if(leaves)leaf(f);else{x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}}
     if(!calm)requestAnimationFrame(step)};step();}
+
+/* Lumignons du 8 décembre : petites bougies qui vacillent sur les rebords de fenêtres */
+let lumRun=false;
+function lumignons(S){const c=$('#lum'),img=$('#pimg');const pts=S&&S.lumignons;if(!pts||!pts.length){c.hidden=true;return}c.hidden=false;
+  const fit=()=>{const h=img.clientHeight;$('#pfig').style.setProperty('--imh',h?h+'px':'100%');c.width=c.clientWidth;c.height=c.clientHeight};
+  if(lumRun)return;lumRun=true;
+  const L=pts.map(()=>({p:Math.random()*6,s:.8+Math.random()*.5}));
+  const draw=t=>{fit();const x=c.getContext('2d'),W=c.width,H=c.height;x.clearRect(0,0,W,H);const u=Math.max(W/110,4);
+    pts.forEach(([px,py],i)=>{const X=W*px/100,Y=H*py/100,l=L[i],f=calm?1:.82+.18*Math.sin(t/120*l.s+l.p)+.08*Math.sin(t/47+l.p*3);
+      const g=x.createRadialGradient(X,Y-u*.9,0,X,Y-u*.9,u*3.2*f);g.addColorStop(0,'rgba(255,190,80,.55)');g.addColorStop(1,'rgba(255,150,40,0)');
+      x.fillStyle=g;x.beginPath();x.arc(X,Y-u*.9,u*3.2*f,0,7);x.fill();
+      x.fillStyle='rgba(255,240,210,.85)';x.fillRect(X-u*.55,Y-u*.9,u*1.1,u*.9);
+      x.fillStyle='rgba(200,60,40,.55)';x.fillRect(X-u*.55,Y-u*.9,u*1.1,u*.9);
+      x.fillStyle='#fff6d0';x.beginPath();const fh=u*1.15*f;x.moveTo(X,Y-u*.9-fh);x.quadraticCurveTo(X+u*.38,Y-u*1.05,X,Y-u*.85);x.quadraticCurveTo(X-u*.38,Y-u*1.05,X,Y-u*.9-fh);x.fill();
+      x.fillStyle='rgba(255,170,40,.9)';x.beginPath();x.arc(X,Y-u*1.05,u*.2,0,7);x.fill();});
+    if(!calm)requestAnimationFrame(draw)};
+  if(img.complete)requestAnimationFrame(draw);else img.addEventListener('load',()=>requestAnimationFrame(draw),{once:true});
+  new ResizeObserver(()=>{if(calm)requestAnimationFrame(draw)}).observe(img);}
 
 /* Fêtes : Noël, réveillon et Nouvel An, Pâques */
 function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da);}
