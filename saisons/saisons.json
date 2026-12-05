@@ -774,5 +774,107 @@
     ]
    ]
   }
+ ],
+ "programme": [
+  {
+   "du": "2026-12-07",
+   "au": "2026-12-13",
+   "file": "saisons/ville-lyon.jpg",
+   "titre": "Immeubles d'habitation à Lyon",
+   "credit": "Sebastian S / Unsplash",
+   "lien": "https://unsplash.com/photos/a-large-building-with-trees-in-front-of-it-czKv4c9Fa9M",
+   "spots": [
+    [
+     37.6,
+     60.3
+    ],
+    [
+     47.7,
+     57.1
+    ],
+    [
+     62.1,
+     53.3
+    ],
+    [
+     74.1,
+     49.5
+    ],
+    [
+     89.6,
+     52.7
+    ],
+    [
+     37.1,
+     74.2
+    ],
+    [
+     54.6,
+     70.2
+    ],
+    [
+     69.9,
+     66.9
+    ],
+    [
+     28.2,
+     80
+    ],
+    [
+     13.6,
+     82.5
+    ]
+   ]
+  },
+  {
+   "du": "2026-12-14",
+   "au": "2026-12-20",
+   "file": "saisons/ville-paris.jpg",
+   "titre": "Immeuble d'habitation en ville",
+   "credit": "Anmol Ramanujam / Unsplash",
+   "lien": "https://unsplash.com/photos/a-large-building-with-many-windows-and-a-tree-in-front-of-it-1IK7Z6ejZyA",
+   "spots": [
+    [
+     38.6,
+     80.8
+    ],
+    [
+     51.1,
+     79.4
+    ],
+    [
+     65,
+     75.1
+    ],
+    [
+     81.1,
+     70.3
+    ],
+    [
+     63.9,
+     62.7
+    ],
+    [
+     50.4,
+     65.6
+    ],
+    [
+     78.6,
+     55.1
+    ],
+    [
+     92.9,
+     50.4
+    ],
+    [
+     38.6,
+     71.8
+    ],
+    [
+     11.4,
+     82.7
+    ]
+   ]
+  }
  ]
 }

@@ -354,8 +354,11 @@ let BANK=null;
 const bankP=fetch('saisons/saisons.json',{cache:'no-store'}).then(r=>r.json()).then(j=>BANK=j).catch(()=>null);
 function season(d){const m=d.getMonth()+1;return m===12||m<=2?'hiver':m<=5?'printemps':m<=8?'ete':'automne';}
 function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y)/864e5+1)/7);}
-async function showSeason(){await bankP;const now=new Date(),list=(BANK&&BANK[season(now)])||[];if(!list.length){$('#pfig').hidden=true;return}
-  const S=list[isoWeek(now)%list.length],img=$('#pimg');
+async function showSeason(){await bankP;const now=new Date(),list=(BANK&&BANK[season(now)])||[];
+  const ds=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+  const P=((BANK&&BANK.programme)||[]).find(p=>ds>=p.du&&ds<=p.au);
+  if(!P&&!list.length){$('#pfig').hidden=true;return}
+  const S=P||list[isoWeek(now)%list.length],img=$('#pimg');
   img.alt=S.titre;img.onerror=()=>{$('#pfig').hidden=true};img.src=S.file;
   $('#scredit').innerHTML=`Photo : <a href="${url(S.lien)}" target="_blank" rel="noopener">${esc(S.credit)}</a>`;
   $('#spots').innerHTML=D.themes.map((t,i)=>{const [x,y]=S.spots[i]||[50,50];return `<a class="spot${lit.has(t.num)?' on':''}" href="#theme-${t.num}" style="left:${x}%;top:${y}%;animation-delay:${(.5+i*.12).toFixed(2)}s${lit.has(t.num)?`,${(1.8+i*.12).toFixed(2)}s`:''}" data-l="${esc(t.court)}" aria-label="Thème ${t.num} : ${esc(t.court)}">${t.num}</a>`}).join('');
