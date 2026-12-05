@@ -150,12 +150,34 @@ button,input{font:inherit}
 .d1{background:var(--sea)}.d2{background:var(--lit);color:#16181d}.d3{background:var(--slate)}
 .door .ico{position:absolute;right:16px;bottom:12px;font:800 46px Archivo,sans-serif;opacity:.25}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.doors{grid-template-columns:1fr}.door{min-height:0}}
+
+/* Accueil adapté à la hauteur de l'écran : bandeau toujours visible */
+.ticker{position:sticky;bottom:0;z-index:5}
+.figcol{min-width:0}
+@media(max-width:520px){.pcred{position:static;display:block;text-align:right;background:none;padding:3px 8px}}
+@media(min-width:861px){
+  .hero .wrap{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-areas:"txt fig" "leg fig";align-items:start;padding-block:clamp(16px,2.5vh,32px)}
+  .hero .wrap>div:first-child{grid-area:txt;align-self:end}
+  .figcol{grid-area:fig;align-self:center}
+  .legend{grid-area:leg;align-self:start;margin:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+  .legend a{min-height:28px}
+  .hero h1{font-size:clamp(30px,min(4vw,6vh),54px)}
+  .hero p{margin:10px 0 16px}
+  .pfig{width:fit-content;max-width:100%;margin-inline:auto}
+  .pfig img{width:auto;max-width:100%;max-height:calc(100svh - 230px);min-height:240px;object-fit:contain}
+}
+@media(max-width:860px){
+  .hero .wrap{padding-block:20px;gap:16px}
+  .hero h1{font-size:clamp(28px,8vw,40px)}
+  .hero p{font-size:16px;margin:8px 0 14px}
+}
 </style>
 <section class="view" data-v="accueil" hidden>
   <div class="hero"><div class="wrap">
     <div><p class="fete" id="fete" hidden><span id="feteTxt"></span><button type="button" id="feteBtn">Rejouer l'animation</button></p><h1>L'immobilier, cette semaine</h1><p id="lead"></p><a class="btn" href="#semaine">Lire les nouveautés</a></div>
-    <div><figure class="pfig" id="pfig"><img id="pimg" alt=""><canvas id="amb" aria-hidden="true"></canvas><div class="sun" id="sun" hidden aria-hidden="true"><i></i></div><div id="spots"></div><small class="pcred" id="scredit"></small></figure>
-      <p class="fighint">Touchez une fenêtre pour ouvrir un thème. Fenêtre dorée : nouveauté cette semaine.</p><ul class="legend" id="legend"></ul></div>
+    <div class="figcol"><figure class="pfig" id="pfig"><img id="pimg" alt=""><canvas id="amb" aria-hidden="true"></canvas><div class="sun" id="sun" hidden aria-hidden="true"><i></i></div><div id="spots"></div><small class="pcred" id="scredit"></small></figure>
+      <p class="fighint">Touchez une fenêtre pour ouvrir un thème. Fenêtre dorée : nouveauté cette semaine.</p></div>
+    <ul class="legend" id="legend"></ul>
   </div></div>
   <div class="ticker" aria-label="Titres de la semaine"><div class="track" id="track"></div></div>
   <div class="wrap band"><div class="doors" id="doors"></div></div>
