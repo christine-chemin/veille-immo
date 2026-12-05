@@ -305,6 +305,13 @@ button,input{font:inherit}
     <div><h2>Sources à suivre</h2><ul class="sl" id="srcs"></ul></div>
   </div>
 </section>
+<section class="view wrap band" data-v="avertissement" hidden>
+  <h2>Avertissement</h2>
+  <p class="credit-full">Veille proposée par <strong>Christine Chemin</strong>, intervenante et référente de la filière immobilière au sein des écoles ESARC et ESG Immobilier. Mise à jour chaque lundi.</p>
+  <div class="warn"><p style="margin:0 0 6px">Cette veille a une vocation exclusivement pédagogique et informative. Elle est réalisée à partir de sources publiques, avec l'aide d'outils d'intelligence artificielle, et mise à jour automatiquement chaque semaine. Elle peut comporter des erreurs, des omissions ou des informations devenues inexactes depuis leur publication.</p>
+  <p style="margin:0 0 6px">Elle ne constitue ni un conseil juridique, fiscal, financier ou immobilier, ni une consultation. Avant toute utilisation professionnelle et avant tout conseil donné à un client, chaque information doit être vérifiée auprès des sources officielles (Légifrance, Journal officiel, administrations compétentes) et, si nécessaire, auprès d'un professionnel qualifié. Un texte n'est applicable qu'après sa publication au Journal officiel et son entrée en vigueur.</p>
+  <p style="margin:0">L'autrice ne saurait être tenue responsable des erreurs ou omissions, ni de l'usage qui est fait de ces informations. Les liens renvoient vers des sites tiers dont le contenu relève de la seule responsabilité de leurs éditeurs.</p></div>
+</section>
 </main>
 
 <style>
@@ -312,12 +319,13 @@ button,input{font:inherit}
 .credit strong{font-weight:600}
 .warn{border-left:3px solid var(--red);padding:4px 0 4px 14px;margin:14px 0 22px;font-size:14px;color:var(--mut);max-width:110ch}
 .warn b{color:var(--ink)}
+.flinks{display:flex;gap:20px}
+.foot{padding-bottom:18px}
+[data-v="avertissement"] .warn{font-size:16px;color:var(--ink);margin-top:18px}
+.credit-full{font-size:17px;max-width:80ch}
 </style>
 <footer class="foot"><div class="wrap">
-  <p class="credit"><span>Veille proposée par <strong>Christine Chemin</strong>, intervenante et référente de la filière immobilière au sein des écoles ESARC et ESG Immobilier. Mise à jour chaque lundi.</span><a href="#" id="out">Se déconnecter</a></p>
-  <div class="warn"><p style="margin:0 0 6px"><b>Avertissement.</b> Cette veille a une vocation exclusivement pédagogique et informative. Elle est réalisée à partir de sources publiques, avec l'aide d'outils d'intelligence artificielle, et mise à jour automatiquement chaque semaine. Elle peut comporter des erreurs, des omissions ou des informations devenues inexactes depuis leur publication.</p>
-  <p style="margin:0 0 6px">Elle ne constitue ni un conseil juridique, fiscal, financier ou immobilier, ni une consultation. Avant toute utilisation professionnelle et avant tout conseil donné à un client, chaque information doit être vérifiée auprès des sources officielles (Légifrance, Journal officiel, administrations compétentes) et, si nécessaire, auprès d'un professionnel qualifié. Un texte n'est applicable qu'après sa publication au Journal officiel et son entrée en vigueur.</p>
-  <p style="margin:0">L'autrice ne saurait être tenue responsable des erreurs ou omissions, ni de l'usage qui est fait de ces informations. Les liens renvoient vers des sites tiers dont le contenu relève de la seule responsabilité de leurs éditeurs.</p></div>
+  <p class="credit"><span>Les Clés de la semaine</span><span class="flinks"><a href="#avertissement">Avertissement</a><a href="#" id="out">Se déconnecter</a></span></p>
 </div></footer>
 </div>
 
