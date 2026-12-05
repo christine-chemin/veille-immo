@@ -97,6 +97,7 @@ button,input{font:inherit}
   <a href="#accueil">Accueil</a><a href="#semaine">Cette semaine <b id="nb"></b></a><a href="#theme-1">Les 10 thèmes</a><a href="#monde">Tour du monde</a><a href="#insolite">Insolite</a><a href="#videos">Vidéos</a><a href="#agenda">Agenda et sources</a>
 </div></nav>
 
+<canvas id="fx" aria-hidden="true"></canvas>
 <main id="views">
 
 <style>
@@ -115,6 +116,15 @@ button,input{font:inherit}
 .spot:hover::after,.spot:focus-visible::after{opacity:1}
 @keyframes pop{from{opacity:0;transform:translate(-50%,-50%) scale(.2)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,207,74,.75)}60%{box-shadow:0 0 0 14px rgba(255,207,74,0)}}
+#amb{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sun{position:absolute;top:-34px;right:-34px;width:150px;height:150px;pointer-events:none}
+.sun i{position:absolute;inset:38px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff6c2,#ffd23f 55%,#ffb000);box-shadow:0 0 40px 18px rgba(255,200,60,.55)}
+.sun::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(rgba(255,214,90,.75) 0 8deg,transparent 8deg 22deg);-webkit-mask:radial-gradient(circle,transparent 36%,#000 38%,#000 60%,transparent 70%);mask:radial-gradient(circle,transparent 36%,#000 38%,#000 60%,transparent 70%);animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:20}
+.fete{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:#fff;color:#16181d;border-radius:4px;padding:6px 8px 6px 12px;margin:0 0 16px;font-weight:700;font-size:17px;animation:pop2 .6s cubic-bezier(.3,1.6,.5,1) both}
+.fete button{min-height:36px;border:0;border-radius:3px;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:0 10px;cursor:pointer}
+@keyframes pop2{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
 .pchip{position:absolute;left:12px;top:12px;background:var(--lit);color:#16181d;font-weight:600;font-size:14px;border-radius:3px;padding:2px 8px}
 .pcred{position:absolute;right:8px;bottom:6px;font-size:12px;color:#fff;background:rgba(0,0,0,.45);padding:1px 6px;border-radius:3px}
 .pcred a{color:#fff}
@@ -142,8 +152,8 @@ button,input{font:inherit}
 </style>
 <section class="view" data-v="accueil" hidden>
   <div class="hero"><div class="wrap">
-    <div><h1>L'immobilier, cette semaine</h1><p id="lead"></p><a class="btn" href="#semaine">Lire les nouveautés</a></div>
-    <div><figure class="pfig" id="pfig"><img id="pimg" alt=""><div id="spots"></div><small class="pcred" id="scredit"></small></figure>
+    <div><p class="fete" id="fete" hidden><span id="feteTxt"></span><button type="button" id="feteBtn">Rejouer l'animation</button></p><h1>L'immobilier, cette semaine</h1><p id="lead"></p><a class="btn" href="#semaine">Lire les nouveautés</a></div>
+    <div><figure class="pfig" id="pfig"><img id="pimg" alt=""><canvas id="amb" aria-hidden="true"></canvas><div class="sun" id="sun" hidden aria-hidden="true"><i></i></div><div id="spots"></div><small class="pcred" id="scredit"></small></figure>
       <p class="fighint">Touchez une fenêtre pour ouvrir un thème. Fenêtre dorée : nouveauté cette semaine.</p><ul class="legend" id="legend"></ul></div>
   </div></div>
   <div class="ticker" aria-label="Titres de la semaine"><div class="track" id="track"></div></div>
@@ -340,18 +350,57 @@ const drawRoute=()=>{if(!D||!D.capitale)return;const W=rsv.clientWidth,H=rsv.cli
   rsv.innerHTML=s;};
 const roR=new ResizeObserver(drawRoute);roR.observe(rsv);
 
-const SEASONS={
-  hiver:{nom:'Hiver',titre:'Maison sous la neige',file:'saisons/hiver.jpg',credit:'Max Vakhtbovych / Pexels',lien:'https://www.pexels.com/photo/7031408/',spots:[[21,41],[22,62],[28.5,44],[36,34],[44.5,46],[44.5,62],[55,41],[62,39],[58,62],[74,41]]},
-  printemps:{nom:'Printemps',titre:'Maison à la campagne',file:'saisons/printemps.jpg',credit:'Mili K. / Unsplash',lien:'https://unsplash.com/photos/a-house-with-green-shutters-is-surrounded-by-wildflowers-AQTvhdt5VNk',spots:[[9.5,45],[21,48],[40,51],[51.5,54],[62.5,57],[75,58],[87,63],[95,65],[28.5,20],[44.5,26]]},
-  ete:{nom:'Été',titre:'Hôtel en bord de mer',file:'saisons/ete.jpg',credit:'Adventure Albania / Unsplash',lien:'https://unsplash.com/photos/beautiful-beachside-resort-on-a-sunny-day-4VBZJ2JV54U',spots:[[25.5,48],[35.5,48],[48,48],[61.5,48],[41,58.7],[55,58.7],[68,58.7],[48,68.5],[50,38],[80,59]]},
-  automne:{nom:'Automne',titre:'Immeuble de bureaux',file:'saisons/automne.jpg',credit:'Nikola / Unsplash',lien:'https://unsplash.com/photos/a-tall-building-with-a-tree-in-front-of-it-O_OYcDb-08c',spots:[[4,72],[4,90],[20.5,63],[19.5,88],[39.5,47],[39.5,66],[38.5,86],[61.5,34],[61.5,57],[62,82]]}
-};
+let BANK=null;
+const bankP=fetch('saisons/saisons.json',{cache:'no-store'}).then(r=>r.json()).then(j=>BANK=j).catch(()=>null);
 function season(d){const m=d.getMonth()+1;return m===12||m<=2?'hiver':m<=5?'printemps':m<=8?'ete':'automne';}
-function showSeason(){const S=SEASONS[season(new Date())],img=$('#pimg');
-  img.alt=`${S.nom} : ${S.titre}`;img.onerror=()=>{$('#pfig').hidden=true};img.src=S.file;
+function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y)/864e5+1)/7);}
+async function showSeason(){await bankP;const now=new Date(),list=(BANK&&BANK[season(now)])||[];if(!list.length){$('#pfig').hidden=true;return}
+  const S=list[isoWeek(now)%list.length],img=$('#pimg');
+  img.alt=S.titre;img.onerror=()=>{$('#pfig').hidden=true};img.src=S.file;
   $('#scredit').innerHTML=`Photo : <a href="${url(S.lien)}" target="_blank" rel="noopener">${esc(S.credit)}</a>`;
   $('#spots').innerHTML=D.themes.map((t,i)=>{const [x,y]=S.spots[i]||[50,50];return `<a class="spot${lit.has(t.num)?' on':''}" href="#theme-${t.num}" style="left:${x}%;top:${y}%;animation-delay:${(.5+i*.12).toFixed(2)}s${lit.has(t.num)?`,${(1.8+i*.12).toFixed(2)}s`:''}" data-l="${esc(t.court)}" aria-label="Thème ${t.num} : ${esc(t.court)}">${t.num}</a>`}).join('');
-  $('#legend').innerHTML=D.themes.map(t=>`<li><a class="${lit.has(t.num)?'on':''}" href="#theme-${t.num}"><b>${t.num}</b>${esc(t.court)}</a></li>`).join('');}
+  $('#legend').innerHTML=D.themes.map(t=>`<li><a class="${lit.has(t.num)?'on':''}" href="#theme-${t.num}"><b>${t.num}</b>${esc(t.court)}</a></li>`).join('');
+  ambiance(now);fete(now);}
+
+/* Ambiances : neige en février, feuilles en novembre, soleil en juillet et août */
+let ambRun=false;
+function ambiance(d){const m=d.getMonth()+1;$('#sun').hidden=!(m===7||m===8);if(!(m===2||m===11)||ambRun)return;ambRun=true;
+  const leaves=m===11,c=$('#amb'),x=c.getContext('2d'),cols=['#d9531e','#e98b2a','#b8401a','#c9a227','#8a4b1f'];let fl=[];
+  const size=()=>{c.width=c.clientWidth;c.height=c.clientHeight;const n=leaves?Math.round(c.width/45):Math.round(c.width/7);
+    fl=Array.from({length:n},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:leaves?7+Math.random()*7:1+Math.random()*2.6,v:leaves?.6+Math.random()*1:.4+Math.random()*1.1,w:Math.random()*6,a:Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)]}))};
+  const roA=new ResizeObserver(size);roA.observe(c);size();
+  const leaf=f=>{x.save();x.translate(f.x,f.y);x.rotate(f.a);x.fillStyle=f.c;x.beginPath();x.moveTo(0,-f.r);x.quadraticCurveTo(f.r*.9,-f.r*.2,0,f.r);x.quadraticCurveTo(-f.r*.9,-f.r*.2,0,-f.r);x.fill();
+    x.strokeStyle='rgba(60,25,5,.45)';x.lineWidth=1;x.beginPath();x.moveTo(0,-f.r);x.lineTo(0,f.r*1.25);x.stroke();x.restore()};
+  const step=()=>{x.clearRect(0,0,c.width,c.height);x.fillStyle='rgba(255,255,255,.9)';
+    for(const f of fl){f.y+=f.v;f.w+=leaves?.025:.02;f.x+=Math.sin(f.w)*(leaves?1.1:.4);f.a+=leaves?Math.cos(f.w)*.03:0;if(f.y>c.height+15){f.y=-15;f.x=Math.random()*c.width}
+      if(leaves)leaf(f);else{x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}}
+    if(!calm)requestAnimationFrame(step)};step();}
+
+/* Fêtes : Noël, réveillon et Nouvel An, Pâques */
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da);}
+function whichFete(d){const m=d.getMonth()+1,j=d.getDate(),y=d.getFullYear();
+  if(m===12&&j>=20&&j<=26)return{k:'noel',t:'Joyeux Noël à toutes et à tous !'};
+  if((m===12&&j>=27)||(m===1&&j<=3))return{k:'an',t:`Bonne année ${m===12?y+1:y} !`};
+  const e=easter(y),t0=new Date(y,e.getMonth(),e.getDate()-6),t1=new Date(y,e.getMonth(),e.getDate()+1,23,59);
+  if(d>=t0&&d<=t1)return{k:'paques',t:'Joyeuses Pâques !'};return null;}
+let fxStop=0;
+function fete(d){const F=whichFete(d);if(!F)return;$('#feteTxt').textContent=F.t;$('#fete').hidden=false;
+  $('#feteBtn').onclick=()=>play(F.k);if(!calm)setTimeout(()=>play(F.k),600);}
+function play(k){const c=$('#fx'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const W=c.width,H=c.height,end=performance.now()+11000;fxStop=end;let P=[];
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  if(k==='noel')P=Array.from({length:Math.round(W/6)},()=>({x:rnd(0,W),y:rnd(-H,0),r:rnd(1.5,4.5),v:rnd(.8,2.2),w:rnd(0,6)}));
+  if(k==='paques'){const cols=['#7b4a2a','#5a3420','#8d5a36','#ffd23f','#f48fb1','#81d4fa','#a5d6a7'];P=Array.from({length:28},()=>({x:rnd(0,W),y:rnd(-H*.8,-40),v:rnd(2,4.5),s:rnd(16,30),a:rnd(-.4,.4),c:cols[Math.floor(rnd(0,cols.length))],b:0}));}
+  const bursts=[];let next=0;
+  const frame=t=>{if(fxStop!==end)return;x.clearRect(0,0,W,H);
+    if(k==='noel'){x.fillStyle='#fff';for(const f of P){f.y+=f.v;f.w+=.03;f.x+=Math.sin(f.w)*.6;if(f.y>H)f.y=-5;x.globalAlpha=.9;x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}x.globalAlpha=1;}
+    if(k==='an'){if(t>next&&t<end-2500){next=t+rnd(250,600);const cx=rnd(W*.1,W*.9),cy=rnd(H*.1,H*.45),hue=rnd(0,360);for(let i=0;i<70;i++){const an=rnd(0,7),sp=rnd(1.5,5.5);bursts.push({x:cx,y:cy,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp,l:1,h:hue+rnd(-25,25)})}}
+      for(let i=bursts.length-1;i>=0;i--){const p=bursts[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.985;p.l-=.012;if(p.l<=0){bursts.splice(i,1);continue}x.fillStyle=`hsla(${p.h},100%,62%,${p.l})`;x.beginPath();x.arc(p.x,p.y,2.2,0,7);x.fill()}}
+    if(k==='paques'){for(const e of P){if(!e.b){e.y+=e.v;e.v+=.06;if(e.y>H-e.s*1.3){e.y=H-e.s*1.3;e.v*=-.45;if(Math.abs(e.v)<.8)e.b=1}}
+      x.save();x.translate(e.x,e.y);x.rotate(e.a);x.fillStyle=e.c;x.beginPath();x.ellipse(0,0,e.s*.75,e.s,0,0,7);x.fill();
+      x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=2;x.beginPath();x.moveTo(-e.s*.7,-e.s*.15);x.quadraticCurveTo(0,e.s*.1,e.s*.7,-e.s*.15);x.stroke();
+      x.fillStyle='rgba(255,255,255,.35)';x.beginPath();x.ellipse(-e.s*.25,-e.s*.45,e.s*.15,e.s*.25,-.4,0,7);x.fill();x.restore();}}
+    if(t<end)requestAnimationFrame(frame);else x.clearRect(0,0,W,H);};
+  requestAnimationFrame(frame);}
 function render(){
   lit=new Set(D.alaune.map(a=>a.theme));showSeason();const name=n=>D.themes.find(t=>t.num===n)?.court||'';
   $('#ed').textContent=D.editionLabel;$('#lead').textContent=D.lead;$('#nb').textContent=D.alaune.length;

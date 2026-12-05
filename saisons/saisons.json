@@ -1,0 +1,778 @@
+{
+ "hiver": [
+  {
+   "file": "saisons/hiver.jpg",
+   "titre": "Maison sous la neige",
+   "credit": "Max Vakhtbovych / Pexels",
+   "lien": "https://www.pexels.com/photo/7031408/",
+   "spots": [
+    [
+     21,
+     41
+    ],
+    [
+     22,
+     62
+    ],
+    [
+     28.5,
+     44
+    ],
+    [
+     36,
+     34
+    ],
+    [
+     44.5,
+     46
+    ],
+    [
+     44.5,
+     62
+    ],
+    [
+     55,
+     41
+    ],
+    [
+     62,
+     39
+    ],
+    [
+     58,
+     62
+    ],
+    [
+     74,
+     41
+    ]
+   ]
+  },
+  {
+   "file": "saisons/hiver-2.jpg",
+   "titre": "Maison enneigée",
+   "credit": "Tracy Adams / Unsplash",
+   "lien": "https://unsplash.com/photos/houses-covered-with-snow-during-daytime-ljrQbQoOqhk",
+   "spots": [
+    [
+     53,
+     38
+    ],
+    [
+     41.5,
+     46.5
+    ],
+    [
+     48.5,
+     46
+    ],
+    [
+     58.5,
+     47.5
+    ],
+    [
+     24,
+     57
+    ],
+    [
+     31,
+     65.5
+    ],
+    [
+     38.2,
+     63
+    ],
+    [
+     83,
+     66.5
+    ],
+    [
+     23.5,
+     67.5
+    ],
+    [
+     96,
+     66.5
+    ]
+   ]
+  },
+  {
+   "file": "saisons/hiver-3.jpg",
+   "titre": "Maison dans les bois",
+   "credit": "Bailey Alexander / Unsplash",
+   "lien": "https://unsplash.com/photos/a-house-in-the-woods-covered-in-snow-MN6vm02DO7k",
+   "spots": [
+    [
+     44,
+     46.5
+    ],
+    [
+     52.8,
+     43.5
+    ],
+    [
+     51.7,
+     36
+    ],
+    [
+     42.5,
+     58.5
+    ],
+    [
+     55.5,
+     57.7
+    ],
+    [
+     62.5,
+     59
+    ],
+    [
+     69,
+     58
+    ],
+    [
+     44,
+     78
+    ],
+    [
+     55,
+     78
+    ],
+    [
+     90,
+     51
+    ]
+   ]
+  },
+  {
+   "file": "saisons/hiver-4.jpg",
+   "titre": "Chalet en rondins",
+   "credit": "Emilia Morariu / Unsplash",
+   "lien": "https://unsplash.com/photos/snow-covered-house-and-trees-during-daytime-k5579Jnq7sk",
+   "spots": [
+    [
+     33.75,
+     34.6
+    ],
+    [
+     41.25,
+     31.2
+    ],
+    [
+     48.1,
+     31.2
+    ],
+    [
+     26.9,
+     57.7
+    ],
+    [
+     36.25,
+     53.8
+    ],
+    [
+     47.5,
+     50
+    ],
+    [
+     53.75,
+     47
+    ],
+    [
+     33.75,
+     85.6
+    ],
+    [
+     55,
+     80.8
+    ],
+    [
+     25.6,
+     81.7
+    ]
+   ]
+  }
+ ],
+ "printemps": [
+  {
+   "file": "saisons/printemps.jpg",
+   "titre": "Maison à la campagne",
+   "credit": "Mili K. / Unsplash",
+   "lien": "https://unsplash.com/photos/a-house-with-green-shutters-is-surrounded-by-wildflowers-AQTvhdt5VNk",
+   "spots": [
+    [
+     9.5,
+     45
+    ],
+    [
+     21,
+     48
+    ],
+    [
+     40,
+     51
+    ],
+    [
+     51.5,
+     54
+    ],
+    [
+     62.5,
+     57
+    ],
+    [
+     75,
+     58
+    ],
+    [
+     87,
+     63
+    ],
+    [
+     95,
+     65
+    ],
+    [
+     28.5,
+     20
+    ],
+    [
+     44.5,
+     26
+    ]
+   ]
+  },
+  {
+   "file": "saisons/printemps-2.jpg",
+   "titre": "Demeure de campagne",
+   "credit": "Niko Caelis / Unsplash",
+   "lien": "https://unsplash.com/photos/pale-yellow-historic-manor-house-U12oWyfdEnE",
+   "spots": [
+    [
+     11.2,
+     47.3
+    ],
+    [
+     22.2,
+     47.3
+    ],
+    [
+     34,
+     46
+    ],
+    [
+     48,
+     44
+    ],
+    [
+     62.5,
+     46
+    ],
+    [
+     74,
+     47.3
+    ],
+    [
+     10.3,
+     72
+    ],
+    [
+     33.5,
+     72
+    ],
+    [
+     74.8,
+     72
+    ],
+    [
+     96.5,
+     72
+    ]
+   ]
+  },
+  {
+   "file": "saisons/printemps-3.jpg",
+   "titre": "Ferme fleurie",
+   "credit": "Roger Starnes Sr. / Unsplash",
+   "lien": "https://unsplash.com/photos/a-tan-two-story-farmhouse-with-a-wrap-around-porch-Eyk0U66VpxY",
+   "spots": [
+    [
+     47.8,
+     30.7
+    ],
+    [
+     57.6,
+     31.3
+    ],
+    [
+     21.8,
+     47
+    ],
+    [
+     36,
+     45
+    ],
+    [
+     41.5,
+     45
+    ],
+    [
+     52.8,
+     45.6
+    ],
+    [
+     65,
+     46
+    ],
+    [
+     70,
+     46
+    ],
+    [
+     53,
+     65
+    ],
+    [
+     39,
+     64
+    ]
+   ]
+  },
+  {
+   "file": "saisons/printemps-4.jpg",
+   "titre": "Maison et jardin",
+   "credit": "Darren Richardson / Unsplash",
+   "lien": "https://unsplash.com/photos/a-house-with-a-garden-in-front-of-it-ep4jiG9H2vI",
+   "spots": [
+    [
+     39.3,
+     39.3
+    ],
+    [
+     48.5,
+     38.2
+    ],
+    [
+     59,
+     36.7
+    ],
+    [
+     69.5,
+     36.7
+    ],
+    [
+     41,
+     52.2
+    ],
+    [
+     51.5,
+     53.2
+    ],
+    [
+     68.5,
+     52.5
+    ],
+    [
+     92.8,
+     49.5
+    ],
+    [
+     63,
+     55
+    ],
+    [
+     45.5,
+     28.5
+    ]
+   ]
+  }
+ ],
+ "ete": [
+  {
+   "file": "saisons/ete.jpg",
+   "titre": "Hôtel en bord de mer",
+   "credit": "Adventure Albania / Unsplash",
+   "lien": "https://unsplash.com/photos/beautiful-beachside-resort-on-a-sunny-day-4VBZJ2JV54U",
+   "spots": [
+    [
+     25.5,
+     48
+    ],
+    [
+     35.5,
+     48
+    ],
+    [
+     48,
+     48
+    ],
+    [
+     61.5,
+     48
+    ],
+    [
+     41,
+     58.7
+    ],
+    [
+     55,
+     58.7
+    ],
+    [
+     68,
+     58.7
+    ],
+    [
+     48,
+     68.5
+    ],
+    [
+     50,
+     38
+    ],
+    [
+     80,
+     59
+    ]
+   ]
+  },
+  {
+   "file": "saisons/ete-2.jpg",
+   "titre": "Résidence au bord de l’eau",
+   "credit": "Zoshua Colah / Unsplash",
+   "lien": "https://unsplash.com/photos/tropical-resort-buildings-with-palm-trees-by-the-water-XXyeJOzNMvI",
+   "spots": [
+    [
+     8.5,
+     33.5
+    ],
+    [
+     33.8,
+     34
+    ],
+    [
+     42,
+     33.5
+    ],
+    [
+     97,
+     34
+    ],
+    [
+     33,
+     43
+    ],
+    [
+     49.5,
+     43
+    ],
+    [
+     66.5,
+     43
+    ],
+    [
+     81,
+     50.5
+    ],
+    [
+     43,
+     51
+    ],
+    [
+     28.5,
+     62
+    ]
+   ]
+  },
+  {
+   "file": "saisons/ete-3.jpg",
+   "titre": "Hôtel Art déco",
+   "credit": "Luise and Nic / Unsplash",
+   "lien": "https://unsplash.com/photos/light-blue-colony-hotel-building-with-art-deco-architecture-17k4yc-v-K4",
+   "spots": [
+    [
+     27.5,
+     41.3
+    ],
+    [
+     43,
+     41.3
+    ],
+    [
+     57.2,
+     41.3
+    ],
+    [
+     72.5,
+     41.3
+    ],
+    [
+     27.5,
+     61.6
+    ],
+    [
+     43,
+     61.6
+    ],
+    [
+     57.2,
+     61.6
+    ],
+    [
+     72.5,
+     61.6
+    ],
+    [
+     27.5,
+     81
+    ],
+    [
+     72.5,
+     81
+    ]
+   ]
+  },
+  {
+   "file": "saisons/ete-4.jpg",
+   "titre": "Hôtel face à la mer",
+   "credit": "cool guy jon / Unsplash",
+   "lien": "https://unsplash.com/photos/a-peach-colored-hotel-building-behind-palm-trees-Z8vMt-YKV9g",
+   "spots": [
+    [
+     41.2,
+     40.8
+    ],
+    [
+     41.2,
+     58
+    ],
+    [
+     41.2,
+     73.5
+    ],
+    [
+     61.7,
+     42
+    ],
+    [
+     61.7,
+     59
+    ],
+    [
+     61.7,
+     74
+    ],
+    [
+     58,
+     26.7
+    ],
+    [
+     19,
+     51.7
+    ],
+    [
+     23,
+     66.7
+    ],
+    [
+     30,
+     33
+    ]
+   ]
+  }
+ ],
+ "automne": [
+  {
+   "file": "saisons/automne.jpg",
+   "titre": "Immeuble de bureaux",
+   "credit": "Nikola / Unsplash",
+   "lien": "https://unsplash.com/photos/a-tall-building-with-a-tree-in-front-of-it-O_OYcDb-08c",
+   "spots": [
+    [
+     4,
+     72
+    ],
+    [
+     4,
+     90
+    ],
+    [
+     20.5,
+     63
+    ],
+    [
+     19.5,
+     88
+    ],
+    [
+     39.5,
+     47
+    ],
+    [
+     39.5,
+     66
+    ],
+    [
+     38.5,
+     86
+    ],
+    [
+     61.5,
+     34
+    ],
+    [
+     61.5,
+     57
+    ],
+    [
+     62,
+     82
+    ]
+   ]
+  },
+  {
+   "file": "saisons/automne-2.jpg",
+   "titre": "Immeuble de bureaux",
+   "credit": "Ksenia Pixelesse / Unsplash",
+   "lien": "https://unsplash.com/photos/concrete-office-building-behind-bare-trees-bS5V3jwjX_s",
+   "spots": [
+    [
+     59,
+     39
+    ],
+    [
+     69,
+     39
+    ],
+    [
+     79,
+     39
+    ],
+    [
+     64,
+     50
+    ],
+    [
+     74,
+     50
+    ],
+    [
+     59,
+     61
+    ],
+    [
+     69,
+     61
+    ],
+    [
+     79,
+     61
+    ],
+    [
+     33,
+     50
+    ],
+    [
+     35,
+     68
+    ]
+   ]
+  },
+  {
+   "file": "saisons/automne-3.jpg",
+   "titre": "Campus de bureaux",
+   "credit": "Lukas S. / Unsplash",
+   "lien": "https://unsplash.com/photos/a-building-with-glass-windows-WlptfiAQpYY",
+   "spots": [
+    [
+     13,
+     21
+    ],
+    [
+     13,
+     49.5
+    ],
+    [
+     27,
+     37.5
+    ],
+    [
+     43,
+     43.5
+    ],
+    [
+     53,
+     31.5
+    ],
+    [
+     70,
+     24
+    ],
+    [
+     83,
+     19.5
+    ],
+    [
+     58,
+     49.5
+    ],
+    [
+     70,
+     49.5
+    ],
+    [
+     86,
+     51
+    ]
+   ]
+  },
+  {
+   "file": "saisons/automne-4.jpg",
+   "titre": "Façade sous les feuilles",
+   "credit": "Stefan Riedl / Unsplash",
+   "lien": "https://unsplash.com/photos/autumn-leaves-frame-a-modern-building-21NN3PAiHQA",
+   "spots": [
+    [
+     28,
+     44
+    ],
+    [
+     44,
+     41
+    ],
+    [
+     60,
+     38
+    ],
+    [
+     45,
+     64
+    ],
+    [
+     55,
+     63
+    ],
+    [
+     39,
+     79
+    ],
+    [
+     56,
+     79
+    ],
+    [
+     70,
+     77
+    ],
+    [
+     82,
+     70
+    ],
+    [
+     25,
+     82
+    ]
+   ]
+  }
+ ]
+}
