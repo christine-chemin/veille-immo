@@ -274,7 +274,9 @@ button,input{font:inherit}
 .vids{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
 .vids a{display:grid;grid-template-rows:auto 1fr;border-radius:6px;overflow:hidden;background:var(--card);color:var(--ink);text-decoration:none;height:100%;transition:transform .25s}
 .vids a:hover,.vids a:focus-visible{transform:translateY(-4px)}
-.scr{height:150px;background:linear-gradient(135deg,var(--slate),#0b4c70);display:grid;place-items:center}
+.scr{position:relative;height:150px;background:linear-gradient(135deg,var(--slate),#0b4c70);display:grid;place-items:center;overflow:hidden}
+.scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scr .play{position:relative;z-index:1}
 .play{width:72px;height:72px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(212,35,27,.5);animation:pulse 2.4s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 18px rgba(212,35,27,0)}100%{box-shadow:0 0 0 0 rgba(212,35,27,0)}}
 .play::after{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:6px}
@@ -471,7 +473,7 @@ function render(){
     <div class="reveal"><button type="button" id="rv">Le saviez-vous ? Afficher la notion de cours</button><div class="box" id="rvb" hidden>${esc(o.saviez)}</div></div>
     <p><strong>À vous :</strong> ${esc(o.question)}</p><ul class="src">${o.sources.map(x=>`<li>${link(x)}</li>`).join('')}</ul>`;
   const rv=$('#rv');if(rv)rv.addEventListener('click',()=>{$('#rvb').hidden=false;rv.hidden=true});
-  $('#vids').innerHTML=(D.videos||[]).map(v=>`<li><a href="${url(v.url)}" target="_blank" rel="noopener"><span class="scr"><span class="play" aria-hidden="true"></span></span><span class="tx"><strong>${esc(v.titre)}</strong><small>${esc(v.source)} · ${esc(v.rubrique)}</small></span></a></li>`).join('')||'<li class="meta">Pas de vidéo cette semaine.</li>';
+  $('#vids').innerHTML=(D.videos||[]).map(v=>`<li><a href="${url(v.url)}" target="_blank" rel="noopener"><span class="scr">${/^https:\/\//.test(v.image||'')?`<img src="${esc(v.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span class="play" aria-hidden="true"></span></span><span class="tx"><strong>${esc(v.titre)}</strong><small>${esc(v.source)} · ${esc(v.rubrique)}</small></span></a></li>`).join('')||'<li class="meta">Pas de vidéo cette semaine.</li>';
   $('#agenda').innerHTML=D.agenda.map(a=>`<tr><td>${esc(a.date)}</td><td>${esc(a.evt)}</td><td>${a.themes.map(n=>`<a class="tag" href="#theme-${n}">${n}</a>`).join('')}</td></tr>`).join('');
   $('#srcs').innerHTML=D.sourcesSuivre.map(s=>`<li>${link(s)} <small>${esc(s.cat)} · ${esc(s.usage)}</small></li>`).join('');
   listThemes();
