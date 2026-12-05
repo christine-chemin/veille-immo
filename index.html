@@ -218,7 +218,7 @@ button,input{font:inherit}
 </style>
 <section class="view trip" data-v="monde" hidden>
   <div class="wrap band"><h2>Le tour du monde de l'immobilier</h2>
-    <div class="tripg"><div class="route"><svg id="route" role="img" aria-label="Trajet depuis Lyon, campus Confluence, vers la capitale de la semaine"></svg></div><article class="card" id="cap"></article></div>
+    <div class="tripg"><div class="route"><svg id="route" role="img" aria-label="Trajet depuis Lyon, Nuances Campus, vers la capitale de la semaine"></svg></div><article class="card" id="cap"></article></div>
   </div>
 </section>
 
@@ -332,7 +332,7 @@ const drawRoute=()=>{if(!D||!D.capitale)return;const W=rsv.clientWidth,H=rsv.cli
   s+=`<path id="arc" d="${d}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 8" opacity=".85"/>`;
   s+=`<circle cx="${px}" cy="${py}" r="5" fill="#9cc6de"/><text x="${px+10}" y="${py-8}" fill="#cfe3ef" font-size="13" paint-order="stroke" stroke="#0b4c70" stroke-width="4">Paris</text>`;
   s+=`<circle cx="${lx}" cy="${ly}" r="9" fill="var(--red)" stroke="#fff" stroke-width="3"/>`;
-  s+=`<text x="${lx}" y="${ly+28}" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" paint-order="stroke" stroke="#0b4c70" stroke-width="4">Lyon</text><text x="${lx}" y="${ly+45}" text-anchor="middle" fill="#cfe3ef" font-size="12" paint-order="stroke" stroke="#0b4c70" stroke-width="4">${W<420?'Campus Confluence':'Nuances, campus Confluence'}</text>`;
+  s+=`<text x="${lx}" y="${ly+28}" text-anchor="middle" fill="#fff" font-size="15" font-weight="700" paint-order="stroke" stroke="#0b4c70" stroke-width="4">Lyon</text>`;const lw=W<420?96:120,lh=lw*.4;s+=`<image href="campus/nuances-blanc.png" x="${lx-lw/2}" y="${ly+36}" width="${lw}" height="${lh}" aria-label="Nuances Campus"/>`;
   s+=`<circle cx="${cx}" cy="${cy}" r="10" fill="var(--lit)" stroke="#fff" stroke-width="3"/>`;
   s+=`<text x="${cx<W/2?cx+16:cx-16}" y="${cy+30}" text-anchor="${cx<W/2?'start':'end'}" fill="#fff" font-family="Archivo,sans-serif" font-size="${W<420?20:26}" font-weight="800" paint-order="stroke" stroke="#0b4c70" stroke-width="5">${esc(c.ville)}</text>`;
   const pl=`<path d="M-14 -3 L6 -3 L14 0 L6 3 L-14 3 Z M-4 -3 L-10 -14 L-4 -14 L4 -3 Z M-4 3 L-10 14 L-4 14 L4 3 Z M-14 -3 L-18 -9 L-14 -9 L-10 -3 Z" fill="#fff"/>`;
