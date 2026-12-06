@@ -208,7 +208,6 @@ button,input{font:inherit}
 <section class="view wrap band" data-v="semaine" hidden>
   <h2>Cette semaine</h2>
   <ul class="news" id="news"></ul>
-  <div id="arch"></div>
 </section>
 
 <style>
@@ -321,6 +320,11 @@ button,input{font:inherit}
     <div><h2>Sources à suivre</h2><ul class="sl" id="srcs"></ul></div>
   </div>
 </section>
+<section class="view wrap band" data-v="archives" hidden>
+  <h2>Archives</h2>
+  <p class="meta">Les éditions précédentes de la veille, de la plus récente à la plus ancienne. Cliquez sur une édition pour l'ouvrir.</p>
+  <div id="arch"></div>
+</section>
 <section class="view wrap band" data-v="avertissement" hidden>
   <h2>Avertissement</h2>
   <p class="credit-full">Veille proposée par <strong>Christine Chemin</strong>, intervenante et référente de la filière immobilière au sein des écoles ESARC et ESG Immobilier. Mise à jour chaque lundi.</p>
@@ -335,13 +339,24 @@ button,input{font:inherit}
 .credit strong{font-weight:600}
 .warn{border-left:3px solid var(--red);padding:4px 0 4px 14px;margin:14px 0 22px;font-size:14px;color:var(--mut);max-width:110ch}
 .warn b{color:var(--ink)}
-.flinks{display:flex;gap:20px}
+.flinks{display:flex;flex-wrap:wrap;gap:8px 20px}
+.flinks a{display:inline-flex;align-items:center;gap:6px}
+.flinks svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ed{border-top:1px solid var(--line);padding:4px 0}
+.ed summary{cursor:pointer;font:700 18px Archivo,sans-serif;padding:12px 0}
+.edin{padding:0 0 16px}
+.edin h4{font:600 14px Inter,sans-serif;color:var(--mut);margin:14px 0 6px}
+.edlead{font-size:17px;margin:0 0 6px}
+.edlist{margin:0;padding-left:20px}
+.edlist li{margin:0 0 8px}
+.edlist span{color:var(--mut)}
+.empty-arch{background:#f3f2ee;padding:18px 20px;border-radius:6px;max-width:70ch}
 .foot{padding-bottom:18px}
 [data-v="avertissement"] .warn{font-size:16px;color:var(--ink);margin-top:18px}
 .credit-full{font-size:17px;max-width:80ch}
 </style>
 <footer class="foot"><div class="wrap">
-  <p class="credit"><span>Les Clés de la semaine</span><span class="flinks"><a href="#avertissement">Avertissement</a><a href="#" id="out">Se déconnecter</a></span></p>
+  <p class="credit"><span>Les Clés de la semaine</span><span class="flinks"><a href="#archives"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg>Archives</a><a href="#avertissement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.5"/></svg>Avertissement</a><a href="#" id="out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H6v16h8M10 12h11M18 9l3 3-3 3"/></svg>Se déconnecter</a></span></p>
 </div></footer>
 </div>
 
@@ -479,7 +494,7 @@ function render(){
     (o?`<a class="door d2" href="#insolite"><small>L'insolite</small><h3>${esc(o.titre)}</h3><p>${esc(o.lieu)}</p><span class="ico" aria-hidden="true">?!</span></a>`:'')+
     `<a class="door d3" href="#videos"><small>À regarder</small><h3>${(D.videos||[]).length} vidéo${(D.videos||[]).length>1?'s':''} cette semaine</h3><p>${esc((D.videos||[])[0]?.titre||'')}</p><span class="ico" aria-hidden="true">▶</span></a>`;
   $('#news').innerHTML=D.alaune.map((a,i)=>`<li style="animation-delay:${i*.08}s"><time>${esc(fmt(a.date))}</time><div><h3>${esc(a.titre)}</h3><p>${esc(a.texte)}</p><span class="meta"><a class="tag" href="#theme-${a.theme}">${esc(name(a.theme))}</a>Source : ${link(a.source)}</span></div></li>`).join('');
-  $('#arch').innerHTML=(D.archives||[]).length?`<h2 style="margin-top:28px">Éditions précédentes</h2>`+D.archives.map(e=>`<details><summary>${esc(e.editionLabel)}</summary><ul>${e.alaune.map(a=>`<li><a href="${url(a.source.url)}" target="_blank" rel="noopener">${esc(a.titre)}</a></li>`).join('')}</ul></details>`).join(''):'';
+  $('#arch').innerHTML=(D.archives||[]).length?D.archives.map((e,i)=>`<details class="ed"${i?'':' open'}><summary>${esc(e.editionLabel||'')}</summary><div class="edin">${e.lead?`<p class="edlead">${esc(e.lead)}</p>`:''}<h4>À la une</h4><ul class="edlist">${(e.alaune||[]).map(a=>`<li><strong>${esc(a.titre)}</strong>${a.texte?` <span>${esc(a.texte)}</span>`:''}${a.source&&a.source.url?` <a href="${url(a.source.url)}" target="_blank" rel="noopener">${esc(a.source.nom||'Source')}</a>`:''}</li>`).join('')}</ul>${e.capitale?`<h4>Tour du monde</h4><p>${esc(e.capitale.ville||'')}${e.capitale.pays?` (${esc(e.capitale.pays)})`:''}${e.capitale.titre?` : ${esc(e.capitale.titre)}`:''}</p>`:''}${e.insolite?`<h4>Insolite</h4><p>${esc(e.insolite.titre||'')}${e.insolite.lieu?` (${esc(e.insolite.lieu)})`:''}</p>`:''}${(e.videos||[]).length?`<h4>Vidéos</h4><ul class="edlist">${e.videos.map(v=>`<li><a href="${url(v.url)}" target="_blank" rel="noopener">${esc(v.titre)}</a> <span>${esc(v.source||'')}</span></li>`).join('')}</ul>`:''}</div></details>`).join(''):`<p class="empty-arch">Les archives démarrent avec la prochaine édition. Chaque lundi, l'édition de la semaine précédente sera rangée ici.</p>`;
   if(c)$('#cap').innerHTML=`<span class="stamp">${esc(c.ville)}<br>${esc(c.pays)}</span><h3>${esc(c.titre)}</h3><p>${esc(c.intro)}</p><table class="kv"><tbody>${c.chiffres.map(x=>`<tr><td>${esc(x.label)}</td><td>${esc(x.valeur)}</td></tr>`).join('')}</tbody></table>
     <ul>${c.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><p class="cmp"><strong>Et chez nous ?</strong> ${esc(c.comparaison)}</p><p class="meta" style="color:#5a5f68">Sources</p><ul class="src">${c.sources.map(x=>`<li>${link(x)}</li>`).join('')}</ul>
     ${(c.precedentes||[]).length?`<p class="meta" style="color:#5a5f68">Déjà visitées : ${c.precedentes.map(esc).join(', ')}</p>`:''}`;
