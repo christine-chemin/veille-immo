@@ -348,7 +348,7 @@ button,input{font:inherit}
 </style>
 <section class="view wrap band" data-v="agenda" hidden>
   <div class="cols">
-    <div><h2>Agenda</h2><p class="meta">Les rendez-vous nationaux et parisiens, et en rouge ceux de Lyon, Saint-Étienne et Grenoble.</p><table class="ag"><thead><tr><th>Date</th><th>Événement</th><th>Thème</th></tr></thead><tbody id="agenda"></tbody></table></div>
+    <div><h2>Agenda</h2><p class="meta">Les rendez-vous nationaux et parisiens, et en rouge ceux de Lyon, Saint-Étienne et Grenoble.</p><table class="ag"><thead><tr><th>Date</th><th>Événement</th></tr></thead><tbody id="agenda"></tbody></table></div>
     <div><h2>Sources à suivre</h2><ul class="sl" id="srcs"></ul></div>
   </div>
 </section>
@@ -544,7 +544,7 @@ function render(){
   const rv=$('#rv');if(rv)rv.addEventListener('click',()=>{$('#rvb').hidden=false;rv.hidden=true});
   $('#vids').innerHTML=(D.videos||[]).map(v=>`<li><a href="${url(v.url)}" target="_blank" rel="noopener"><span class="scr">${/^https:\/\//.test(v.image||'')?`<img src="${esc(v.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span class="play" aria-hidden="true"></span></span><span class="tx"><strong>${esc(v.titre)}</strong><small>${esc(v.source)} · ${esc(v.rubrique)}</small></span></a></li>`).join('')||'<li class="meta">Pas de vidéo cette semaine.</li>';
   const RA=['Lyon','Saint-Étienne','Grenoble','Villeurbanne','Rhône-Alpes'];
-  $('#agenda').innerHTML=D.agenda.map(a=>`<tr${a.lieu&&RA.includes(a.lieu)?' class="ra"':''}><td>${esc(a.date)}</td><td>${a.lieu?`<span class="lieu${RA.includes(a.lieu)?' loc':''}">${esc(a.lieu)}</span> `:''}${esc(a.evt)}</td><td>${a.themes.map(n=>`<a class="tag" href="#theme-${n}">${n}</a>`).join('')}</td></tr>`).join('');
+  $('#agenda').innerHTML=D.agenda.map(a=>`<tr${a.lieu&&RA.includes(a.lieu)?' class="ra"':''}><td>${esc(a.date)}</td><td>${a.lieu?`<span class="lieu${RA.includes(a.lieu)?' loc':''}">${esc(a.lieu)}</span> `:''}${esc(a.evt)}</td></tr>`).join('');
   $('#srcs').innerHTML=D.sourcesSuivre.map(s=>`<li>${link(s)} <small>${esc(s.cat)} · ${esc(s.usage)}</small></li>`).join('');
   listThemes();
 }
