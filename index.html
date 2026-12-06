@@ -103,7 +103,7 @@ button,input{font:inherit}
 </style>
 <header class="bar"><div class="wrap"><a class="logo" href="#accueil"><i></i>Les Clés de la semaine</a><span class="ed" id="ed"></span></div></header>
 <nav class="menu" aria-label="Rubriques"><div class="wrap" id="menu">
-  <a href="#accueil">Accueil</a><a href="#semaine">Cette semaine <b id="nb"></b></a><a href="#theme-1">Les 10 thèmes</a><a href="#monde">Tour du monde</a><a href="#insolite">Insolite</a><a href="#videos">Vidéos</a><a href="#agenda">Agenda et sources</a>
+  <a href="#accueil">Accueil</a><a href="#semaine">Cette semaine <b id="nb"></b></a><a href="#theme-1">Les 10 thèmes</a><a href="#monde">Tour du monde</a><a href="#insolite">Insolite</a><a href="#notion">Notion</a><a href="#videos">Vidéos</a><a href="#agenda">Agenda et sources</a>
 </div></nav>
 
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -155,7 +155,8 @@ button,input{font:inherit}
 .track a{color:#fff;text-decoration:none;font-weight:500}
 .track a b{color:var(--lit);margin-right:8px}
 @keyframes roll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1100px) and (min-width:861px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .door{position:relative;display:block;border-radius:6px;padding:22px 22px 20px;color:#fff;text-decoration:none;min-height:190px;overflow:hidden;transition:transform .25s}
 .door:hover,.door:focus-visible{transform:translateY(-4px)}
 .door h3{font-size:24px;font-weight:800;margin:6px 0 8px;max-width:16ch}
@@ -281,6 +282,33 @@ button,input{font:inherit}
 <section class="view wrap band" data-v="insolite" hidden>
   <h2>L'insolite de la semaine</h2>
   <article class="odd" id="odd"></article>
+</section>
+
+<style>
+.notion{background:#fff;border:3px solid #16181d;border-radius:6px;padding:clamp(22px,3.4vw,40px);max-width:860px;position:relative;box-shadow:8px 8px 0 var(--lit)}
+.notion .kick{font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.notion h3{font-size:clamp(28px,3.6vw,42px);font-weight:800;margin:6px 0 10px}
+.notion .def{font-size:clamp(18px,1.6vw,21px);font-weight:600;margin:0 0 16px;border-left:6px solid var(--lit);padding-left:14px}
+.notion h4{font:600 14px Inter,sans-serif;color:var(--mut);margin:18px 0 6px}
+.notion .actu{background:#f3f2ee;border-radius:4px;padding:12px 14px}
+.notion .ret{background:var(--lit);border-radius:4px;padding:12px 14px;font-weight:600}
+.lex{margin-top:40px;max-width:860px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lex input{width:100%;min-height:46px;border:2px solid #16181d;border-radius:4px;padding:0 14px;font:inherit;margin:8px 0 14px}
+.lex dl{margin:0}
+.lex .it{border-top:1px solid var(--line);padding:12px 0}
+.lex dt{font-weight:700;font-size:17px}
+.lex dt small{font-weight:500;color:var(--mut);margin-left:8px}
+.lex dd{margin:4px 0 0}
+.d4{background:#fff;color:#16181d;border:3px solid #16181d}
+.d4 p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+</style>
+<section class="view wrap band" data-v="notion" hidden>
+  <h2>La notion de la semaine</h2>
+  <article class="notion" id="notion"></article>
+  <div class="lex"><h2>Le lexique</h2><p class="meta">Toutes les notions vues depuis le début de l'année, par ordre alphabétique.</p>
+  <label class="sr" for="lexq">Rechercher une notion</label><input id="lexq" type="search" placeholder="Rechercher une notion (ex. : bail, syndic, DPE)" autocomplete="off">
+  <dl id="lexl"></dl></div>
 </section>
 
 <style>
@@ -491,9 +519,17 @@ function render(){
   $('#track').innerHTML=it+it.replace(/<a /g,'<a tabindex="-1" aria-hidden="true" ');
   const c=D.capitale,o=D.insolite;
   $('#doors').innerHTML=(c?`<a class="door d1" href="#monde"><small>Tour du monde</small><h3>Cap sur ${esc(c.ville)}</h3><p>${esc(c.titre)}</p><span class="ico" aria-hidden="true">✈</span></a>`:'')+
+    (D.notion?`<a class="door d4" href="#notion"><small>La notion de la semaine</small><h3>${esc(D.notion.terme)}</h3><p>${esc(D.notion.definition)}</p><span class="ico" aria-hidden="true">§</span></a>`:'')+
     (o?`<a class="door d2" href="#insolite"><small>L'insolite</small><h3>${esc(o.titre)}</h3><p>${esc(o.lieu)}</p><span class="ico" aria-hidden="true">?!</span></a>`:'')+
     `<a class="door d3" href="#videos"><small>À regarder</small><h3>${(D.videos||[]).length} vidéo${(D.videos||[]).length>1?'s':''} cette semaine</h3><p>${esc((D.videos||[])[0]?.titre||'')}</p><span class="ico" aria-hidden="true">▶</span></a>`;
   $('#news').innerHTML=D.alaune.map((a,i)=>`<li style="animation-delay:${i*.08}s"><time>${esc(fmt(a.date))}</time><div><h3>${esc(a.titre)}</h3><p>${esc(a.texte)}</p><span class="meta"><a class="tag" href="#theme-${a.theme}">${esc(name(a.theme))}</a>Source : ${link(a.source)}</span></div></li>`).join('');
+
+  const N=D.notion;if(N){$('#notion').innerHTML=`<span class="kick">${N.theme?esc(name(N.theme)):'Notion'}</span><h3>${esc(N.terme)}</h3><p class="def">${esc(N.definition)}</p>${N.explication?`<h4>Pour bien comprendre</h4><p>${esc(N.explication)}</p>`:''}${N.actu?`<h4>Le lien avec l'actu</h4><p class="actu">${esc(N.actu)}</p>`:''}${N.retenir?`<h4>À retenir pour le métier</h4><p class="ret">${esc(N.retenir)}</p>`:''}${N.matieres?`<h4>Le lien avec les matières de votre formation</h4><p class="mat"><strong>BTS PI</strong> (référentiel 2025) : ${esc(N.matieres.bts||'')}<br><strong>Bachelor ESG Immobilier</strong> : ${esc(N.matieres.bachelor||'')}</p>`:''}${(N.references||[]).length?`<h4>Références</h4><ul class="src">${N.references.map(x=>`<li>${link(x)}</li>`).join('')}</ul>`:''}`;}
+  else $('#notion').innerHTML='<p>Pas de notion cette semaine.</p>';
+  const LX=[...(N?[{terme:N.terme,definition:N.definition,edition:D.edition,courante:1}]:[]),...(D.lexique||[])].filter((x,i,a)=>a.findIndex(y=>y.terme===x.terme)===i).sort((a,b)=>a.terme.localeCompare(b.terme,'fr',{sensitivity:'base'}));
+  const drawLex=q=>{const n=q.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const r=LX.filter(x=>(x.terme+' '+x.definition).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(n));
+    $('#lexl').innerHTML=r.length?r.map(x=>`<div class="it"><dt>${esc(x.terme)}${x.courante?'<small>cette semaine</small>':x.edition?`<small>${esc(fmt(x.edition))}</small>`:''}</dt><dd>${esc(x.definition)}</dd></div>`).join(''):'<p class="meta">Aucune notion trouvée.</p>';};
+  drawLex('');$('#lexq').oninput=e=>drawLex(e.target.value);
   $('#arch').innerHTML=(D.archives||[]).length?D.archives.map((e,i)=>`<details class="ed"${i?'':' open'}><summary>${esc(e.editionLabel||'')}</summary><div class="edin">${e.lead?`<p class="edlead">${esc(e.lead)}</p>`:''}<h4>À la une</h4><ul class="edlist">${(e.alaune||[]).map(a=>`<li><strong>${esc(a.titre)}</strong>${a.texte?` <span>${esc(a.texte)}</span>`:''}${a.source&&a.source.url?` <a href="${url(a.source.url)}" target="_blank" rel="noopener">${esc(a.source.nom||'Source')}</a>`:''}</li>`).join('')}</ul>${e.capitale?`<h4>Tour du monde</h4><p>${esc(e.capitale.ville||'')}${e.capitale.pays?` (${esc(e.capitale.pays)})`:''}${e.capitale.titre?` : ${esc(e.capitale.titre)}`:''}</p>`:''}${e.insolite?`<h4>Insolite</h4><p>${esc(e.insolite.titre||'')}${e.insolite.lieu?` (${esc(e.insolite.lieu)})`:''}</p>`:''}${(e.videos||[]).length?`<h4>Vidéos</h4><ul class="edlist">${e.videos.map(v=>`<li><a href="${url(v.url)}" target="_blank" rel="noopener">${esc(v.titre)}</a> <span>${esc(v.source||'')}</span></li>`).join('')}</ul>`:''}</div></details>`).join(''):`<p class="empty-arch">Les archives démarrent avec la prochaine édition. Chaque lundi, l'édition de la semaine précédente sera rangée ici.</p>`;
   if(c)$('#cap').innerHTML=`<span class="stamp">${esc(c.ville)}<br>${esc(c.pays)}</span><h3>${esc(c.titre)}</h3><p>${esc(c.intro)}</p><table class="kv"><tbody>${c.chiffres.map(x=>`<tr><td>${esc(x.label)}</td><td>${esc(x.valeur)}</td></tr>`).join('')}</tbody></table>
     <ul>${c.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><p class="cmp"><strong>Et chez nous ?</strong> ${esc(c.comparaison)}</p><p class="meta" style="color:#5a5f68">Sources</p><ul class="src">${c.sources.map(x=>`<li>${link(x)}</li>`).join('')}</ul>
