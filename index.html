@@ -382,7 +382,7 @@ async function unlock(code){
 async function tryCode(code,quiet){
   const msg=$('#msg');if(!quiet)msg.textContent='Vérification du code…';
   try{D=await unlock(code);store.set(code.trim().toUpperCase());$('#gate').hidden=true;$('#app').hidden=false;render();route();}
-  catch(e){store.set(null);if(!quiet)msg.textContent=ENC?'Code incorrect. Vérifiez auprès de votre enseignante.':'La veille ne peut pas être chargée pour le moment. Réessayez plus tard.';}
+  catch(e){store.set(null);if(!quiet)msg.textContent=ENC?'Code incorrect. Vérifiez auprès de Christine Chemin.':'La veille ne peut pas être chargée pour le moment. Réessayez plus tard.';}
 }
 $('#gform').addEventListener('submit',e=>{e.preventDefault();tryCode($('#code').value)});
 $('#out').addEventListener('click',e=>{e.preventDefault();store.set(null);D=null;$('#app').hidden=true;$('#gate').hidden=false;$('#code').value='';$('#msg').textContent='';});
