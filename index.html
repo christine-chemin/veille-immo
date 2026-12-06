@@ -335,6 +335,10 @@ button,input{font:inherit}
 .ag{width:100%;border-collapse:collapse}
 .ag th,.ag td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .ag th{font-size:14px;color:var(--mut);font-weight:600}
+.lieu{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:10px;background:#e7e5df;color:#16181d;margin-right:6px;vertical-align:1px}
+.lieu.loc{background:var(--red);color:#fff}
+.lieu.loc::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-right:5px;vertical-align:1px}
+.ag tr.ra td{background:#fff6f5}
 .ag td:first-child{font-weight:600;white-space:nowrap}
 .sl{list-style:none;margin:0;padding:0}
 .sl li{padding:9px 0;border-bottom:1px solid var(--line)}
@@ -344,7 +348,7 @@ button,input{font:inherit}
 </style>
 <section class="view wrap band" data-v="agenda" hidden>
   <div class="cols">
-    <div><h2>Agenda</h2><table class="ag"><thead><tr><th>Date</th><th>Événement</th><th>Thème</th></tr></thead><tbody id="agenda"></tbody></table></div>
+    <div><h2>Agenda</h2><p class="meta">Les rendez-vous nationaux et parisiens, et en rouge ceux de Lyon, Saint-Étienne et Grenoble.</p><table class="ag"><thead><tr><th>Date</th><th>Événement</th><th>Thème</th></tr></thead><tbody id="agenda"></tbody></table></div>
     <div><h2>Sources à suivre</h2><ul class="sl" id="srcs"></ul></div>
   </div>
 </section>
@@ -539,7 +543,8 @@ function render(){
     <p><strong>À vous :</strong> ${esc(o.question)}</p><ul class="src">${o.sources.map(x=>`<li>${link(x)}</li>`).join('')}</ul>`;
   const rv=$('#rv');if(rv)rv.addEventListener('click',()=>{$('#rvb').hidden=false;rv.hidden=true});
   $('#vids').innerHTML=(D.videos||[]).map(v=>`<li><a href="${url(v.url)}" target="_blank" rel="noopener"><span class="scr">${/^https:\/\//.test(v.image||'')?`<img src="${esc(v.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span class="play" aria-hidden="true"></span></span><span class="tx"><strong>${esc(v.titre)}</strong><small>${esc(v.source)} · ${esc(v.rubrique)}</small></span></a></li>`).join('')||'<li class="meta">Pas de vidéo cette semaine.</li>';
-  $('#agenda').innerHTML=D.agenda.map(a=>`<tr><td>${esc(a.date)}</td><td>${esc(a.evt)}</td><td>${a.themes.map(n=>`<a class="tag" href="#theme-${n}">${n}</a>`).join('')}</td></tr>`).join('');
+  const RA=['Lyon','Saint-Étienne','Grenoble','Villeurbanne','Rhône-Alpes'];
+  $('#agenda').innerHTML=D.agenda.map(a=>`<tr${a.lieu&&RA.includes(a.lieu)?' class="ra"':''}><td>${esc(a.date)}</td><td>${a.lieu?`<span class="lieu${RA.includes(a.lieu)?' loc':''}">${esc(a.lieu)}</span> `:''}${esc(a.evt)}</td><td>${a.themes.map(n=>`<a class="tag" href="#theme-${n}">${n}</a>`).join('')}</td></tr>`).join('');
   $('#srcs').innerHTML=D.sourcesSuivre.map(s=>`<li>${link(s)} <small>${esc(s.cat)} · ${esc(s.usage)}</small></li>`).join('');
   listThemes();
 }
