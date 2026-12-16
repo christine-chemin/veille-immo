@@ -102,6 +102,7 @@ button,input{font:inherit}
 @media(max-width:600px){.bar .ed{display:none}}
 </style>
 <header class="bar"><div class="wrap"><a class="logo" href="#accueil"><i></i>Les Clés de la semaine</a><span class="ed" id="ed"></span></div></header>
+<div class="newed" id="newed" role="status" hidden><div class="wrap"><span class="nb">Nouveau</span><p id="newedTxt"></p><a class="go" href="#semaine" id="newedGo">Découvrir</a><a class="cal" href="rappel-lundi.ics" download>Me rappeler chaque lundi</a><button type="button" id="newedX" aria-label="Fermer">×</button></div></div>
 <nav class="menu" aria-label="Rubriques"><div class="wrap" id="menu">
   <a href="#accueil">Accueil</a><a href="#semaine">Cette semaine <b id="nb"></b></a><a href="#theme-1">Les 10 thèmes</a><a href="#monde">Tour du monde</a><a href="#insolite">Insolite</a><a href="#notion">Notion</a><a href="#videos">Vidéos</a><a href="#agenda">Agenda et sources</a>
 </div></nav>
@@ -371,6 +372,15 @@ button,input{font:inherit}
 .credit strong{font-weight:600}
 .warn{border-left:3px solid var(--red);padding:4px 0 4px 14px;margin:14px 0 22px;font-size:14px;color:var(--mut);max-width:110ch}
 .warn b{color:var(--ink)}
+.newed{background:var(--lit);color:#16181d;border-bottom:2px solid #16181d}
+.newed .wrap{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding-block:10px}
+.newed .nb{background:var(--red);color:#fff;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:3px;animation:nbp 1.6s ease-in-out 3}
+@keyframes nbp{50%{transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.newed .nb{animation:none}}
+.newed p{margin:0;font-weight:600;flex:1 1 260px}
+.newed a.go{background:#16181d;color:#fff;font-weight:700;padding:8px 14px;border-radius:4px;text-decoration:none}
+.newed a.cal{color:#16181d;font-weight:600}
+.newed button{margin-left:auto;background:none;border:0;font-size:26px;line-height:1;cursor:pointer;color:#16181d;padding:0 4px}
 .flinks{display:flex;flex-wrap:wrap;gap:8px 20px}
 .flinks a{display:inline-flex;align-items:center;gap:6px}
 .flinks svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -388,7 +398,7 @@ button,input{font:inherit}
 .credit-full{font-size:17px;max-width:80ch}
 </style>
 <footer class="foot"><div class="wrap">
-  <p class="credit"><span>Les Clés de la semaine</span><span class="flinks"><a href="#archives"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg>Archives</a><a href="#avertissement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.5"/></svg>Avertissement</a><a href="#" id="out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H6v16h8M10 12h11M18 9l3 3-3 3"/></svg>Se déconnecter</a></span></p>
+  <p class="credit"><span>Les Clés de la semaine</span><span class="flinks"><a href="rappel-lundi.ics" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4l2-2zM10 20a2 2 0 0 0 4 0"/></svg>Rappel du lundi</a><a href="#archives"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg>Archives</a><a href="#avertissement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.5"/></svg>Avertissement</a><a href="#" id="out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H6v16h8M10 12h11M18 9l3 3-3 3"/></svg>Se déconnecter</a></span></p>
 </div></footer>
 </div>
 
@@ -516,8 +526,19 @@ function play(k){const c=$('#fx'),x=c.getContext('2d');c.width=innerWidth;c.heig
       x.fillStyle='rgba(255,255,255,.35)';x.beginPath();x.ellipse(-e.s*.25,-e.s*.45,e.s*.15,e.s*.25,-.4,0,7);x.fill();x.restore();}}
     if(t<end)requestAnimationFrame(frame);else x.clearRect(0,0,W,H);};
   requestAnimationFrame(frame);}
+/* Bandeau « nouvelle édition » : apparaît quand l'édition a changé depuis la dernière visite */
+function newEdition(){const k='cles-edition-vue';let last=null;try{last=localStorage.getItem(k)}catch(e){}
+  const save=()=>{try{localStorage.setItem(k,D.edition)}catch(e){}};
+  if(last&&last!==D.edition){const n=(D.alaune||[]).length;
+    $('#newedTxt').textContent=`L'${(D.editionLabel||'édition').replace(/^É/,'é')} est en ligne : ${n} actualité${n>1?'s':''}${D.notion?', la notion de la semaine':''}${D.capitale?', cap sur '+D.capitale.ville:''}.`;
+    $('#newed').hidden=false;
+    const close=()=>{$('#newed').hidden=true;save()};$('#newedX').onclick=close;$('#newedGo').addEventListener('click',close);
+    try{if('setAppBadge' in navigator)navigator.setAppBadge(1).catch(()=>{})}catch(e){}
+  }else{save();try{if('clearAppBadge' in navigator)navigator.clearAppBadge().catch(()=>{})}catch(e){}}
+}
+
 function render(){
-  lit=new Set(D.alaune.map(a=>a.theme));showSeason();const name=n=>D.themes.find(t=>t.num===n)?.court||'';
+  lit=new Set(D.alaune.map(a=>a.theme));showSeason();newEdition();const name=n=>D.themes.find(t=>t.num===n)?.court||'';
   $('#ed').textContent=D.editionLabel;$('#lead').textContent=D.lead;$('#nb').textContent=D.alaune.length;
   const it=D.alaune.map(a=>`<a href="#theme-${a.theme}"><b>${esc(name(a.theme))}</b>${esc(a.titre)}</a>`).join('');
   $('#track').innerHTML=it+it.replace(/<a /g,'<a tabindex="-1" aria-hidden="true" ');
